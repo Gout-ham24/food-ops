@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+
+actor User
+actor Admin
+actor Operator
+actor "QC User" as QC
+actor Supervisor
+
+User <|-- Admin
+User <|-- Operator
+User <|-- QC
+User <|-- Supervisor
+
+rectangle "Food Plant Operations App" {
+  usecase "Log in" as UC01
+  usecase "Manage users and roles" as UC02
+  usecase "Manage master data" as UC03
+  usecase "Import historical data" as UC04
+  usecase "View validation report" as UC05
+  usecase "Record raw material" as UC06
+  usecase "Create production batch" as UC07
+  usecase "Submit batch for approval" as UC08
+  usecase "Record test results\n(including late entry)" as UC09
+  usecase "View pending approvals" as UC10
+  usecase "Approve or reject batch" as UC11
+  usecase "View reports" as UC12
+  usecase "Export CSV or PDF" as UC13
+  usecase "View audit trail" as UC14
+  usecase "Receive alerts and\ndaily summary (stretch)" as UC15
+}
+
+User --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC04
+Admin --> UC05
+Operator --> UC06
+Operator --> UC07
+Operator --> UC08
+QC --> UC09
+Supervisor --> UC10
+Supervisor --> UC11
+Supervisor --> UC12
+Supervisor --> UC13
+Supervisor --> UC14
+Supervisor --> UC15
+@enduml
