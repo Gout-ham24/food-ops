@@ -1,0 +1,35 @@
+<!doctype html>
+<title>Batches</title>
+<a href="/">Home</a>
+<h1>Production batches</h1>
+{% if error %}<p style="color: red">{{ error }}</p>{% endif %}
+<form method="post" action="/batches">
+  <input name="batch_no" placeholder="Batch number" required>
+  <select name="product_id" required>
+    <option value="">Product</option>
+    {% for p in products if p.is_active %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+  </select>
+  <select name="receipt_id">
+    <option value="">Raw material (optional)</option>
+    {% for r in receipts %}<option value="{{ r.id }}">{{ r.material }} {{ r.received_on }}</option>{% endfor %}
+  </select>
+  <input name="production_date" type="date" required>
+  <select name="shift"><option>Day</option><option>Night</option></select>
+  <input name="input_kg" type="number" step="0.01" min="0" placeholder="Input kg" required>
+  <input name="output_kg" type="number" step="0.01" min="0" placeholder="Output kg" required>
+  <input name="waste_kg" type="number" step="0.01" min="0" placeholder="Waste kg" required>
+  <button>Create batch</button>
+</form>
+<table border="1" cellpadding="6">
+  <tr><th>Batch</th><th>Date</th><th>Shift</th><th>Product</th><th>Input</th><th>Output</th><th>Waste</th><th>Status</th><th></th></tr>
+  {% for b in items %}
+  <tr>
+    <td>{{ b.batch_no }}</td><td>{{ b.production_date }}</td><td>{{ b.shift }}</td>
+    <td>{{ names[b.product_id] }}</td><td>{{ b.input_kg }}</td><td>{{ b.output_kg }}</td>
+    <td>{{ b.waste_kg }}</td><td>{{ b.status }}</td>
+    <td>{% if b.status == "Draft" %}
+      <form method="post" action="/batches/{{ b.id }}/submit"><button>Submit</button></form>
+    {% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>

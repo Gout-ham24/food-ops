@@ -11,4 +11,10 @@
   <li><a href="/master/machines">Machines</a></li>
 </ul>
 {% endif %}
+{% if user.role == "Operator" %}
+<ul>
+  <li><a href="/receipts">Raw material receipts</a></li>
+  <li><a href="/batches">Production batches</a></li>
+</ul>
+{% endif %}
 <form method="post" action="/logout"><button>Log out</button></form>
