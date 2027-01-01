@@ -1,0 +1,139 @@
+@startuml
+hide circle
+
+entity users {
+  * id : int <<PK>>
+  --
+  * username : text <<unique>>
+  * password_hash : text
+  * role : text
+  * is_active : bool
+}
+
+entity product_lines {
+  * id : int <<PK>>
+  --
+  * code : text <<unique>>
+  * name : text
+  * is_active : bool
+}
+
+entity products {
+  * id : int <<PK>>
+  --
+  * line_id : int <<FK>>
+  * code : text <<unique>>
+  * name : text
+  * is_active : bool
+}
+
+entity suppliers {
+  * id : int <<PK>>
+  --
+  * code : text <<unique>>
+  * name : text
+  * is_active : bool
+}
+
+entity machines {
+  * id : int <<PK>>
+  --
+  * line_id : int <<FK>>
+  * code : text <<unique>>
+  * name : text
+  * is_active : bool
+}
+
+entity raw_material_receipts {
+  * id : int <<PK>>
+  --
+  * supplier_id : int <<FK>>
+  * material : text
+  * quantity_kg : decimal
+  * received_on : date
+  * created_by : int <<FK>>
+}
+
+entity batches {
+  * id : int <<PK>>
+  --
+  * batch_no : text
+  * line_id : int <<FK>>
+  * product_id : int <<FK>>
+  receipt_id : int <<FK>>
+  * production_date : date
+  * shift : text
+  * input_kg : decimal
+  * output_kg : decimal
+  * waste_kg : decimal
+  * status : text
+  created_by : int <<FK>>
+}
+
+entity machine_readings {
+  * id : int <<PK>>
+  --
+  * machine_id : int <<FK>>
+  batch_id : int <<FK>>
+  * reading_time : datetime
+  moisture_pct : decimal
+}
+
+entity quality_tests {
+  * id : int <<PK>>
+  --
+  * batch_id : int <<FK>>
+  * tested_on : date
+  * entered_at : datetime
+  * result : text
+  entered_by : int <<FK>>
+}
+
+entity approvals {
+  * id : int <<PK>>
+  --
+  * batch_id : int <<FK>>
+  * decided_by : int <<FK>>
+  * decision : text
+  reason : text
+  * decided_at : datetime
+}
+
+entity audit_logs {
+  * id : int <<PK>>
+  --
+  * user_id : int <<FK>>
+  * table_name : text
+  * record_id : int
+  * action : text
+  old_value : text
+  new_value : text
+  * changed_at : datetime
+}
+
+entity import_issues {
+  * id : int <<PK>>
+  --
+  * file_name : text
+  * row_number : int
+  * severity : text
+  * reason : text
+  * imported_at : datetime
+}
+
+product_lines ||--o{ products
+product_lines ||--o{ machines
+product_lines ||--o{ batches
+products ||--o{ batches
+suppliers ||--o{ raw_material_receipts
+raw_material_receipts |o--o{ batches
+machines ||--o{ machine_readings
+batches |o--o{ machine_readings
+batches ||--o{ quality_tests
+batches ||--o{ approvals
+users ||--o{ raw_material_receipts
+users |o--o{ batches
+users |o--o{ quality_tests
+users ||--o{ approvals
+users ||--o{ audit_logs
+@enduml
