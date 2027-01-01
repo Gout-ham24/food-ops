@@ -2,5 +2,13 @@
 <title>Home</title>
 <h1>Welcome, {{ user.username }}</h1>
 <p>Role: {{ user.role }}</p>
-{% if user.role == "Admin" %}<p><a href="/users">Users</a></p>{% endif %}
+{% if user.role == "Admin" %}
+<ul>
+  <li><a href="/users">Users</a></li>
+  <li><a href="/master/lines">Product lines</a></li>
+  <li><a href="/master/products">Products</a></li>
+  <li><a href="/master/suppliers">Suppliers</a></li>
+  <li><a href="/master/machines">Machines</a></li>
+</ul>
+{% endif %}
 <form method="post" action="/logout"><button>Log out</button></form>
