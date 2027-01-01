@@ -1,0 +1,6 @@
+<!doctype html>
+<title>Home</title>
+<h1>Welcome, {{ user.username }}</h1>
+<p>Role: {{ user.role }}</p>
+{% if user.role == "Admin" %}<p><a href="/users">Users</a></p>{% endif %}
+<form method="post" action="/logout"><button>Log out</button></form>
