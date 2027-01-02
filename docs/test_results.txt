@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\internship\food-ops\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\internship\food-ops
+plugins: anyio-4.17.0, cov-7.1.0
+collecting ... collected 19 items / 1 error
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting docs/test_results.txt ____________________
+C:\Users\GOUTHAM\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\GOUTHAM\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied: 'C:\\internship\\food-ops\\docs\\test_results.txt'
+=========================== short test summary info ===========================
+ERROR docs/test_results.txt - PermissionError: [Errno 13] Permission denied: ...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.74s ===============================
