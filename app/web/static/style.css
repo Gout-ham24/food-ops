@@ -115,3 +115,7 @@ form[action="/login"] input { width: 100%; }
   table { display: block; overflow-x: auto; }
 }
 
+
+.audit { font-size: 13px; }
+.audit td { vertical-align: top; }
+.audit td:nth-child(-n+4) { white-space: nowrap; }

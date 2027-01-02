@@ -6,12 +6,16 @@
 <title>Audit trail</title>
 {% include "nav.html" %}
 <h1>Audit trail (latest 200)</h1>
-<table border="1" cellpadding="6">
-  <tr><th>When</th><th>Who</th><th>Table</th><th>ID</th><th>Action</th><th>Old</th><th>New</th></tr>
+<table class="audit">
+  <tr><th>When</th><th>Who</th><th>Record</th><th>Action</th><th>Before</th><th>After</th></tr>
   {% for a in logs %}
-  <tr><td>{{ a.changed_at }}</td><td>{{ names[a.user_id] }}</td><td>{{ a.table_name }}</td><td>{{ a.record_id }}</td><td>{{ a.action }}</td><td>{{ a.old_value or "" }}</td><td>{{ a.new_value }}</td></tr>
+  <tr>
+    <td>{{ a.changed_at.strftime("%d %b, %H:%M") }}</td>
+    <td>{{ names[a.user_id] }}</td>
+    <td>{{ a.table_name.replace("_", " ") }} #{{ a.record_id }}</td>
+    <td><span class="badge">{{ a.action }}</span></td>
+    <td>{{ a.old_value or "-" }}</td>
+    <td>{{ a.new_value }}</td>
+  </tr>
   {% endfor %}
 </table>
-
-
-
