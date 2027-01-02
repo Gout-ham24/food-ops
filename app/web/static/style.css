@@ -61,7 +61,7 @@ table {
 }
 th, td {
   border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px;
-  text-align: left; overflow-wrap: anywhere;
+  text-align: left; overflow-wrap: break-word;
 }
 th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--hover); }
 tr:hover td { background: var(--hover); }
@@ -114,3 +114,4 @@ form[action="/login"] input { width: 100%; }
   #clock { margin: 0; }
   table { display: block; overflow-x: auto; }
 }
+
