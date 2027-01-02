@@ -10,6 +10,7 @@ from app.repositories.master_repository import MasterRepository
 from app.repositories.quality_repository import QualityRepository
 from app.repositories.user_repository import UserRepository
 from app.services import quality_service as service
+from app.services.audit_view import describe
 from app.web.auth import get_db, require_role, templates
 
 router = APIRouter()
@@ -95,11 +96,11 @@ def approval_decide(
 @router.get("/audit")
 def audit_page(request: Request, user=Depends(supervisor_only), db=Depends(get_db)):
     query = select(AuditLog).order_by(AuditLog.id.desc()).limit(200)
-    return templates.TemplateResponse(
-        request,
-        "audit.html",
-        {
-            "logs": db.scalars(query).all(),
-            "names": {u.id: u.username for u in UserRepository(db).list_all()},
-        },
-    )
+    names = {u.id: u.username for u in UserRepository(db).list_all()}
+    numbers = {b.id: b.batch_no for b in BatchRepository(db).list_all()}
+    events = []
+    for log in db.scalars(query):
+        title, changes = describe(log, numbers)
+        events.append({"at": log.changed_at, "who": names.get(log.user_id),
+                       "title": title, "changes": changes})
+    return templates.TemplateResponse(request, "audit.html", {"events": events})

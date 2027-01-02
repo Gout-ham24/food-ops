@@ -119,3 +119,14 @@ form[action="/login"] input { width: 100%; }
 .audit { font-size: 13px; }
 .audit td { vertical-align: top; }
 .audit td:nth-child(-n+4) { white-space: nowrap; }
+
+th, td { overflow-wrap: normal; }
+#search { width: 100%; max-width: 420px; }
+.event {
+  display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 14px 18px;
+  margin-bottom: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}
+.event[hidden] { display: none; }
+.event time, .event .who, .event summary { color: var(--muted); }
+.event summary { cursor: pointer; font-size: 13px; }
+.event details p { margin: 4px 0; }

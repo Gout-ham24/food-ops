@@ -1,21 +1,37 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v=3">
 <script src="/static/app.js"></script>
 <title>Audit trail</title>
 {% include "nav.html" %}
-<h1>Audit trail (latest 200)</h1>
-<table class="audit">
-  <tr><th>When</th><th>Who</th><th>Record</th><th>Action</th><th>Before</th><th>After</th></tr>
-  {% for a in logs %}
-  <tr>
-    <td>{{ a.changed_at.strftime("%d %b, %H:%M") }}</td>
-    <td>{{ names[a.user_id] }}</td>
-    <td>{{ a.table_name.replace("_", " ") }} #{{ a.record_id }}</td>
-    <td><span class="badge">{{ a.action }}</span></td>
-    <td>{{ a.old_value or "-" }}</td>
-    <td>{{ a.new_value }}</td>
-  </tr>
-  {% endfor %}
-</table>
+<h1>Audit trail</h1>
+<input id="search" type="search" placeholder="Search by batch, person or action">
+{% for e in events %}
+  {% set day = e.at.strftime("%d %B %Y") %}
+  {% if loop.changed(day) %}<h2>{{ day }}</h2>{% endif %}
+  <div class="event">
+    <time>{{ e.at.strftime("%I:%M %p") }}</time>
+    <div>
+      <b>{{ e.title }}</b> <span class="who">by {{ e.who }}</span>
+      {% if e.changes %}
+      <details>
+        <summary>View details</summary>
+        {% for field, before, after in e.changes %}
+        <p>{{ field }}: {% if before %}<s>{{ before }}</s> &rarr; {% endif %}<b>{{ after }}</b></p>
+        {% endfor %}
+      </details>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <p>No activity yet.</p>
+{% endfor %}
+<script>
+  document.getElementById("search").oninput = e => {
+    const word = e.target.value.toLowerCase();
+    document.querySelectorAll(".event").forEach(row =>
+      row.hidden = !row.textContent.toLowerCase().includes(word));
+  };
+</script>
+

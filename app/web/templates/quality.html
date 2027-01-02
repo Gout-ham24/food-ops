@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v=3">
 <script src="/static/app.js"></script>
 <title>Quality tests</title>
 {% include "nav.html" %}
@@ -22,6 +22,7 @@
   <tr><td>{{ numbers[t.batch_id] }}</td><td>{{ t.tested_on }}</td><td>{{ t.entered_at.strftime("%Y-%m-%d %H:%M") }}</td><td><span class="badge {{ t.result|lower }}">{{ t.result }}</span></td></tr>
   {% endfor %}
 </table>
+
 
 
 
