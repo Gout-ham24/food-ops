@@ -4,7 +4,8 @@
 <p>Role: {{ user.role }}</p>
 {% if user.role == "Admin" %}
 <ul>
-  <li><a href="/users">Users</a></li><li><a href="/import">Import data</a></li>
+  <li><a href="/users">Users</a></li>
+  <li><a href="/import">Import data</a></li>
   <li><a href="/master/lines">Product lines</a></li>
   <li><a href="/master/products">Products</a></li>
   <li><a href="/master/suppliers">Suppliers</a></li>
@@ -21,8 +22,8 @@
 {% if user.role == "Supervisor" %}
 <ul>
   <li><a href="/approvals">Pending approvals</a></li>
+  <li><a href="/reports">Reports</a></li>
   <li><a href="/audit">Audit trail</a></li>
 </ul>
 {% endif %}
 <form method="post" action="/logout"><button>Log out</button></form>
-

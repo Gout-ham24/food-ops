@@ -1,0 +1,18 @@
+<!doctype html>
+<title>Reports</title>
+<a href="/">Home</a>
+<h1>Production and quality report</h1>
+<form method="get" action="/reports">
+  From <input type="date" name="start" value="{{ start }}">
+  To <input type="date" name="end" value="{{ end }}">
+  <select name="line_id">
+    <option value="">All lines</option>
+    {% for l in lines %}<option value="{{ l.id }}" {% if line_id == l.id|string %}selected{% endif %}>{{ l.name }}</option>{% endfor %}
+  </select>
+  <button>Show</button>
+</form>
+<p><a href="/reports.csv?{{ query }}">Download CSV</a> | <a href="/reports.pdf?{{ query }}">Download PDF</a></p>
+<table border="1" cellpadding="6">
+  <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
+  {% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+</table>
