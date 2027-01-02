@@ -19,9 +19,10 @@
 <table border="1" cellpadding="6">
   <tr><th>Batch</th><th>Tested on</th><th>Entered at</th><th>Result</th></tr>
   {% for t in tests %}
-  <tr><td>{{ numbers[t.batch_id] }}</td><td>{{ t.tested_on }}</td><td>{{ t.entered_at }}</td><td><span class="badge {{ t.result|lower }}">{{ t.result }}</span></td></tr>
+  <tr><td>{{ numbers[t.batch_id] }}</td><td>{{ t.tested_on }}</td><td>{{ t.entered_at.strftime("%Y-%m-%d %H:%M") }}</td><td><span class="badge {{ t.result|lower }}">{{ t.result }}</span></td></tr>
   {% endfor %}
 </table>
+
 
 
 
