@@ -52,3 +52,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (link.getAttribute("href") === location.pathname) link.classList.add("active");
   });
 });
+
+// Show a short sign-out screen, then log out
+document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (form.getAttribute("action") !== "/logout" || event.defaultPrevented) return;
+    event.preventDefault();
+    const screen = document.createElement("div");
+    screen.className = "signout";
+    screen.innerHTML = "<i></i><span>Signing you out...</span>";
+    document.body.append(screen);
+    setTimeout(() => form.submit(), 900);
+  });
+});
+window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });

@@ -130,3 +130,46 @@ th, td { overflow-wrap: normal; }
 .event time, .event .who, .event summary { color: var(--muted); }
 .event summary { cursor: pointer; font-size: 13px; }
 .event details p { margin: 4px 0; }
+
+/* Split login page */
+body.login-page.login-page {
+  max-width: none; margin: 0; padding: 0; min-height: 100vh;
+  display: grid; grid-template-columns: 1.1fr 1fr;
+}
+.login-brand {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 48px; background: #17212f; color: #c3ccd9;
+}
+.login-brand h2 { color: #fff; margin: 0; font-size: 20px; }
+.login-brand h1 { color: #fff; font-size: 36px; line-height: 1.2; max-width: 420px; }
+.login-brand ul { background: none; border: 0; }
+.login-brand li { border: 0; padding: 6px 0; }
+.login-brand li::before { content: "\2713"; color: #5cc98a; margin-right: 10px; }
+.login-card { display: grid; place-items: center; padding: 32px; }
+.login-card > div { width: min(340px, 100%); animation: enter .4s ease both; }
+.login-card h1 { margin-bottom: 4px; }
+.login-card .hint { color: var(--muted); margin-top: 0; }
+.login-card form[action="/login"] { padding: 0; gap: 14px; }
+.login-card label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.login-card label.show { flex-direction: row; align-items: center; font-weight: 400; }
+.login-card label.show input { width: auto; height: auto; }
+.login-card input { height: 42px; }
+.login-card button { height: 42px; }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+
+/* Sign-out screen */
+.signout {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-content: center;
+  justify-items: center; gap: 14px; background: #17212f; color: #fff;
+  font-size: 17px; animation: fade .25s ease both;
+}
+.signout i {
+  width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff;
+  border-right-color: transparent; animation: spin .7s linear infinite;
+}
+@keyframes fade { from { opacity: 0; } }
+
+@media (max-width: 800px) {
+  body.login-page.login-page { grid-template-columns: 1fr; }
+  .login-brand { display: none; }
+}

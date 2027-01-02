@@ -1,8 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/static/style.css?v=3">
-<script src="/static/app.js"></script>
+<link rel="stylesheet" href="/static/style.css?v=4">
+<script src="/static/app.js?v=4"></script>
 <title>Reports</title>
 {% include "nav.html" %}
 <h1>Production and quality report</h1>
@@ -20,6 +20,7 @@
   <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
   {% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
 </table>
+
 
 
 
