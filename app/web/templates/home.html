@@ -17,4 +17,11 @@
   <li><a href="/batches">Production batches</a></li>
 </ul>
 {% endif %}
+{% if user.role == "QC" %}<p><a href="/quality">Quality tests</a></p>{% endif %}
+{% if user.role == "Supervisor" %}
+<ul>
+  <li><a href="/approvals">Pending approvals</a></li>
+  <li><a href="/audit">Audit trail</a></li>
+</ul>
+{% endif %}
 <form method="post" action="/logout"><button>Log out</button></form>

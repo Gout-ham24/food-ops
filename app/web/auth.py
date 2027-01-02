@@ -6,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.database import SessionLocal
 from app.repositories.user_repository import UserRepository
+from app.services import audit  # noqa: F401  (switches the audit trail on)
 from app.services.auth_service import AuthService
 
 router = APIRouter()
@@ -23,6 +24,8 @@ def current_user(request: Request, db=Depends(get_db)):
     if user is None or not user.is_active:
         # Not logged in: send to the login page
         raise HTTPException(status_code=303, headers={"Location": "/login"})
+    # The audit trail needs to know who is making changes
+    db.info["user_id"] = user.id
     return user
 
 

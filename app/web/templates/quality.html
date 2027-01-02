@@ -1,0 +1,20 @@
+<!doctype html>
+<title>Quality tests</title>
+<a href="/">Home</a>
+<h1>Quality tests</h1>
+{% if error %}<p style="color: red">{{ error }}</p>{% endif %}
+<form method="post" action="/quality">
+  <select name="batch_id" required>
+    <option value="">Batch</option>
+    {% for b in batches %}<option value="{{ b.id }}">{{ b.batch_no }} ({{ b.production_date }})</option>{% endfor %}
+  </select>
+  <input name="tested_on" type="date" required>
+  <select name="result"><option>Pass</option><option>Fail</option></select>
+  <button>Add test</button>
+</form>
+<table border="1" cellpadding="6">
+  <tr><th>Batch</th><th>Tested on</th><th>Entered at</th><th>Result</th></tr>
+  {% for t in tests %}
+  <tr><td>{{ numbers[t.batch_id] }}</td><td>{{ t.tested_on }}</td><td>{{ t.entered_at }}</td><td>{{ t.result }}</td></tr>
+  {% endfor %}
+</table>

@@ -1,0 +1,10 @@
+<!doctype html>
+<title>Audit trail</title>
+<a href="/">Home</a>
+<h1>Audit trail (latest 200)</h1>
+<table border="1" cellpadding="6">
+  <tr><th>When</th><th>Who</th><th>Table</th><th>ID</th><th>Action</th><th>Old</th><th>New</th></tr>
+  {% for a in logs %}
+  <tr><td>{{ a.changed_at }}</td><td>{{ names[a.user_id] }}</td><td>{{ a.table_name }}</td><td>{{ a.record_id }}</td><td>{{ a.action }}</td><td>{{ a.old_value or "" }}</td><td>{{ a.new_value }}</td></tr>
+  {% endfor %}
+</table>

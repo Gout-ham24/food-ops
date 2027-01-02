@@ -1,0 +1,19 @@
+<!doctype html>
+<title>Approvals</title>
+<a href="/">Home</a>
+<h1>Pending approvals</h1>
+{% if error %}<p style="color: red">{{ error }}</p>{% endif %}
+{% for b, test in items %}
+<p>
+  <b>{{ b.batch_no }}</b> | {{ b.production_date }} | input {{ b.input_kg }} |
+  output {{ b.output_kg }} | waste {{ b.waste_kg }} |
+  QC: {{ test.result if test else "not tested" }}
+</p>
+<form method="post" action="/approvals/{{ b.id }}">
+  <input name="reason" placeholder="Reason (needed to reject)">
+  <button name="decision" value="Approved">Approve</button>
+  <button name="decision" value="Rejected">Reject</button>
+</form>
+{% else %}
+<p>Nothing is waiting.</p>
+{% endfor %}
