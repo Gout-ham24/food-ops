@@ -1,6 +1,9 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
 <title>Import</title>
-<a href="/">Home</a>
+{% include "nav.html" %}
 <h1>Import historical data</h1>
 <p>Order: raw material, batches, machine, quality.</p>
 <form method="post" action="/import" enctype="multipart/form-data">
@@ -18,6 +21,8 @@
 <table border="1" cellpadding="6">
   <tr><th>File</th><th>Row</th><th>Type</th><th>Reason</th></tr>
   {% for i in issues %}
-  <tr><td>{{ i.file_name }}</td><td>{{ i.row_number }}</td><td>{{ i.severity }}</td><td>{{ i.reason }}</td></tr>
+  <tr><td>{{ i.file_name }}</td><td>{{ i.row_number }}</td><td><span class="badge {{ i.severity }}">{{ i.severity }}</span></td><td>{{ i.reason }}</td></tr>
   {% endfor %}
 </table>
+
+

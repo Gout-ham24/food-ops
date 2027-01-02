@@ -1,6 +1,9 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
 <title>Batches</title>
-<a href="/">Home</a>
+{% include "nav.html" %}
 <h1>Production batches</h1>
 {% if error %}<p style="color: red">{{ error }}</p>{% endif %}
 <form method="post" action="/batches">
@@ -26,10 +29,12 @@
   <tr>
     <td>{{ b.batch_no }}</td><td>{{ b.production_date }}</td><td>{{ b.shift }}</td>
     <td>{{ names[b.product_id] }}</td><td>{{ b.input_kg }}</td><td>{{ b.output_kg }}</td>
-    <td>{{ b.waste_kg }}</td><td>{{ b.status }}</td>
+    <td>{{ b.waste_kg }}</td><td><span class="badge {{ b.status|lower }}">{{ b.status }}</span></td>
     <td>{% if b.status == "Draft" %}
       <form method="post" action="/batches/{{ b.id }}/submit"><button>Submit</button></form>
     {% endif %}</td>
   </tr>
   {% endfor %}
 </table>
+
+

@@ -1,6 +1,9 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
 <title>Audit trail</title>
-<a href="/">Home</a>
+{% include "nav.html" %}
 <h1>Audit trail (latest 200)</h1>
 <table border="1" cellpadding="6">
   <tr><th>When</th><th>Who</th><th>Table</th><th>ID</th><th>Action</th><th>Old</th><th>New</th></tr>
@@ -8,3 +11,5 @@
   <tr><td>{{ a.changed_at }}</td><td>{{ names[a.user_id] }}</td><td>{{ a.table_name }}</td><td>{{ a.record_id }}</td><td>{{ a.action }}</td><td>{{ a.old_value or "" }}</td><td>{{ a.new_value }}</td></tr>
   {% endfor %}
 </table>
+
+

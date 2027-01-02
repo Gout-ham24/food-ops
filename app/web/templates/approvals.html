@@ -1,6 +1,9 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
 <title>Approvals</title>
-<a href="/">Home</a>
+{% include "nav.html" %}
 <h1>Pending approvals</h1>
 {% if error %}<p style="color: red">{{ error }}</p>{% endif %}
 {% for b, test in items %}
@@ -17,3 +20,5 @@
 {% else %}
 <p>Nothing is waiting.</p>
 {% endfor %}
+
+

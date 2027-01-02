@@ -1,6 +1,9 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
 <title>Reports</title>
-<a href="/">Home</a>
+{% include "nav.html" %}
 <h1>Production and quality report</h1>
 <form method="get" action="/reports">
   From <input type="date" name="start" value="{{ start }}">
@@ -16,3 +19,5 @@
   <tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
   {% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
 </table>
+
+

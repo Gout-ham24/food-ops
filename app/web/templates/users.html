@@ -1,6 +1,9 @@
 <!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
 <title>Users</title>
-<a href="/">Home</a>
+{% include "nav.html" %}
 <h1>Users</h1>
 {% if error %}<p style="color: red">{{ error }}</p>{% endif %}
 <form method="post" action="/users">
@@ -17,3 +20,5 @@
 <ul>
   {% for u in users %}<li>{{ u.username }} ({{ u.role }})</li>{% endfor %}
 </ul>
+
+

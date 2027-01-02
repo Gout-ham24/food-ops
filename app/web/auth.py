@@ -26,6 +26,7 @@ def current_user(request: Request, db=Depends(get_db)):
         raise HTTPException(status_code=303, headers={"Location": "/login"})
     # The audit trail needs to know who is making changes
     db.info["user_id"] = user.id
+    request.state.user = user
     return user
 
 
@@ -69,12 +70,8 @@ def logout(request: Request):
     return RedirectResponse("/login", status_code=303)
 
 
-@router.get("/")
-def home(request: Request, user=Depends(current_user)):
-    return templates.TemplateResponse(request, "home.html", {"user": user})
-
-
 @router.get("/users")
 def users_page(request: Request, user=Depends(require_role("Admin")), db=Depends(get_db)):
     users = UserRepository(db).list_all()
     return templates.TemplateResponse(request, "users.html", {"users": users})
+

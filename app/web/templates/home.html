@@ -1,29 +1,28 @@
 <!doctype html>
-<title>Home</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<title>Dashboard</title>
+{% include "nav.html" %}
 <h1>Welcome, {{ user.username }}</h1>
-<p>Role: {{ user.role }}</p>
-{% if user.role == "Admin" %}
-<ul>
-  <li><a href="/users">Users</a></li>
-  <li><a href="/import">Import data</a></li>
-  <li><a href="/master/lines">Product lines</a></li>
-  <li><a href="/master/products">Products</a></li>
-  <li><a href="/master/suppliers">Suppliers</a></li>
-  <li><a href="/master/machines">Machines</a></li>
-</ul>
+{% if stats %}
+<div class="cards">
+  <div class="card"><span>Yield %</span><b>{{ stats.yield_pct }}</b></div>
+  <div class="card"><span>Wastage %</span><b>{{ stats.wastage_pct }}</b></div>
+  <div class="card"><span>Rejection %</span><b>{{ stats.rejection_pct }}</b></div>
+  <div class="card"><span>Pending approvals</span><b>{{ stats.pending }}</b></div>
+</div>
+<h2>Yield by production line</h2>
+{% for name, value in stats.bars %}
+<div class="bar">
+  <span>{{ name }}</span>
+  <div><i style="width: {{ value }}%"></i></div>
+  <b>{{ value }}%</b>
+</div>
+{% else %}
+<p>No approved or imported batches yet.</p>
+{% endfor %}
+{% else %}
+<p>Use the menu above to start your work.</p>
 {% endif %}
-{% if user.role == "Operator" %}
-<ul>
-  <li><a href="/receipts">Raw material receipts</a></li>
-  <li><a href="/batches">Production batches</a></li>
-</ul>
-{% endif %}
-{% if user.role == "QC" %}<p><a href="/quality">Quality tests</a></p>{% endif %}
-{% if user.role == "Supervisor" %}
-<ul>
-  <li><a href="/approvals">Pending approvals</a></li>
-  <li><a href="/reports">Reports</a></li>
-  <li><a href="/audit">Audit trail</a></li>
-</ul>
-{% endif %}
-<form method="post" action="/logout"><button>Log out</button></form>
+
