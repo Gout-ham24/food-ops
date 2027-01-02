@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js"></script>
 <title>Audit trail</title>
 {% include "nav.html" %}
 <h1>Audit trail (latest 200)</h1>
@@ -11,5 +12,6 @@
   <tr><td>{{ a.changed_at }}</td><td>{{ names[a.user_id] }}</td><td>{{ a.table_name }}</td><td>{{ a.record_id }}</td><td>{{ a.action }}</td><td>{{ a.old_value or "" }}</td><td>{{ a.new_value }}</td></tr>
   {% endfor %}
 </table>
+
 
 

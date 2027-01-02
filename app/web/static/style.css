@@ -1,77 +1,116 @@
 :root {
-  color-scheme: light dark;
-  --bg: #f5f5f7; --card: #fff; --text: #1d1d1f;
-  --line: #d2d2d7; --accent: #0066cc; --muted: #6e6e73;
+  color-scheme: light; --bg: #f4f6f8; --card: #fff; --text: #1a2330;
+  --muted: #637083; --line: #e1e5ea; --accent: #0f6cbd; --hover: #f0f5fa;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000; --card: #1c1c1e; --text: #f5f5f7;
-    --line: #38383a; --accent: #2997ff; --muted: #98989d;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark; --bg: #111418; --card: #1a1f26; --text: #e6e9ee;
+  --muted: #95a0b0; --line: #2b323c; --accent: #4ea1e8; --hover: #222934;
 }
 * { box-sizing: border-box; }
 body {
-  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text);
-  max-width: 1100px; margin: 0 auto; padding: 40px 24px; line-height: 1.5;
+  margin: 0; padding: 28px 32px; background: var(--bg); color: var(--text);
+  font: 14px/1.5 "Segoe UI", Roboto, sans-serif;
 }
-h1 { font-size: 2rem; letter-spacing: -0.02em; }
+body:has(nav) { padding-left: 252px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 20px; }
+h2 { font-size: 15px; font-weight: 600; margin: 28px 0 12px; }
 a { color: var(--accent); text-decoration: none; }
-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+
+/* Sidebar */
+nav {
+  position: fixed; inset: 0 auto 0 0; width: 220px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px; padding: 16px 12px;
+  background: #17212f; color: #c3ccd9;
+}
+nav a { color: #c3ccd9; padding: 8px 12px; border-radius: 6px; }
+nav a:hover, nav a.active { background: #26364b; color: #fff; }
+nav .brand { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+nav .brand small { display: block; font-size: 11px; font-weight: 400; color: #8795a8; }
+#clock { margin-top: auto; padding: 12px; font-size: 12px; color: #8795a8; }
+nav form { display: block; margin: 0; padding: 12px; border-top: 1px solid #2b3a4f; }
+nav form span { display: block; margin-bottom: 8px; font-size: 13px; }
+nav form button { background: transparent; border: 1px solid #45566f; width: 100%; }
+
+/* Forms */
+form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+body > form {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px;
+}
 input, select {
-  font: inherit; padding: 9px 12px; border-radius: 10px;
+  font: inherit; height: 36px; padding: 0 10px; border-radius: 6px;
   border: 1px solid var(--line); background: var(--card); color: var(--text);
 }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+input:user-invalid { border-color: #c62828; }
 button {
-  font: inherit; padding: 9px 18px; border: 0; border-radius: 980px;
-  background: #0071e3; color: #fff; cursor: pointer;
+  font: inherit; font-weight: 600; height: 36px; padding: 0 16px; cursor: pointer;
+  border: 0; border-radius: 6px; background: #0f6cbd; color: #fff;
 }
-button:hover { background: #0062c4; }
+button:hover { filter: brightness(1.1); }
+button[value="Rejected"] { background: #b3261e; }
+button[value="Approved"] { background: #1e7b43; }
+p a[href^="/reports."] {
+  display: inline-block; padding: 7px 14px; margin-right: 8px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card);
+}
+
+/* Tables and lists */
 table {
-  display: block; overflow-x: auto; border: 0; border-collapse: collapse;
-  background: var(--card); border-radius: 14px; margin-top: 16px;
+  width: 100%; border: 1px solid var(--line); border-collapse: collapse;
+  background: var(--card);
 }
-th, td { border: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; text-align: left; }
-th { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+th, td {
+  border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px;
+  text-align: left; overflow-wrap: anywhere;
+}
+th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--hover); }
+tr:hover td { background: var(--hover); }
 td form { margin: 0; }
-ul {
-  list-style: none; padding: 0; background: var(--card); border-radius: 14px;
-}
-li { padding: 12px 18px; border-bottom: 1px solid var(--line); }
+ul { list-style: none; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+li { padding: 10px 14px; border-bottom: 1px solid var(--line); }
 li:last-child { border-bottom: 0; }
-p[style] {
-  background: rgba(255, 59, 48, 0.12); padding: 10px 14px; border-radius: 10px;
+
+/* Dashboard */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.card, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+.card span { display: block; color: var(--muted); font-size: 13px; }
+.card b { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { display: grid; grid-template-columns: 170px 1fr 70px; gap: 12px; align-items: center; margin: 10px 0; }
+.bar div { height: 10px; background: var(--hover); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); animation: grow .6s ease; }
+@keyframes grow { from { width: 0; } }
+
+/* Status and feedback */
+.badge { padding: 2px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; background: rgba(120,130,145,.18); }
+.approved, .pass { background: rgba(30,123,67,.18); }
+.submitted, .flagged { background: rgba(214,140,0,.22); }
+.rejected, .fail { background: rgba(198,40,40,.18); }
+p[style] { padding: 10px 14px; border-left: 4px solid #c62828; background: rgba(198,40,40,.1); }
+.ok { padding: 10px 14px; border-left: 4px solid #1e7b43; background: rgba(30,123,67,.12); }
+.toast {
+  position: fixed; right: 24px; bottom: 24px; padding: 12px 18px; border-radius: 6px;
+  background: #1e7b43; color: #fff; font-weight: 600;
 }
-/* Centred login card */
-body:has(form[action="/login"]) { max-width: 360px; padding-top: 14vh; text-align: center; }
-form[action="/login"] { flex-direction: column; align-items: stretch; }
+button.loading { pointer-events: none; opacity: .75; }
+button.loading::after {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 8px;
+  border: 2px solid #fff; border-right-color: transparent; border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-page { text-align: center; padding-top: 12vh; }
+.error-page b { display: block; font-size: 64px; }
+
+/* Login */
+body:has(form[action="/login"]) { max-width: 380px; margin: 0 auto; padding-top: 16vh; }
+form[action="/login"] { flex-direction: column; align-items: stretch; padding: 24px; }
 form[action="/login"] p { margin: 0; }
 form[action="/login"] input { width: 100%; }
 
-nav {
-  display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
-  border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 28px;
+/* Small screens */
+@media (max-width: 800px) {
+  body, body:has(nav) { padding: 16px; }
+  nav { position: static; width: auto; flex-direction: row; flex-wrap: wrap; margin-bottom: 20px; border-radius: 8px; }
+  #clock { margin: 0; }
+  table { display: block; overflow-x: auto; }
 }
-nav .brand { font-weight: 700; color: var(--text); font-size: 1.15rem; }
-nav form { margin: 0 0 0 auto; }
-nav span { color: var(--muted); }
-.cards {
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-}
-.card { background: var(--card); border-radius: 18px; padding: 20px; }
-.card span { color: var(--muted); display: block; }
-.card b { font-size: 2.2rem; letter-spacing: -0.03em; }
-.bar {
-  display: grid; grid-template-columns: 170px 1fr 70px;
-  gap: 12px; align-items: center; margin: 12px 0;
-}
-.bar div { background: var(--card); border-radius: 8px; overflow: hidden; height: 14px; }
-.bar i { display: block; height: 100%; background: #0071e3; }
-.badge {
-  padding: 3px 12px; border-radius: 980px; font-size: 0.85rem;
-  background: rgba(142, 142, 147, 0.2);
-}
-.approved, .pass { background: rgba(52, 199, 89, 0.22); }
-.submitted, .flagged { background: rgba(255, 159, 10, 0.25); }
-.rejected, .fail { background: rgba(255, 59, 48, 0.22); }

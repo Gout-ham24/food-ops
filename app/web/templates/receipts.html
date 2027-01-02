@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js"></script>
 <title>Raw material</title>
 {% include "nav.html" %}
 <h1>Raw material receipts</h1>
@@ -22,5 +23,6 @@
   <tr><td>{{ r.received_on }}</td><td>{{ names[r.supplier_id] }}</td><td>{{ r.material }}</td><td>{{ r.quantity_kg }}</td></tr>
   {% endfor %}
 </table>
+
 
 

@@ -2,9 +2,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js"></script>
 <title>Dashboard</title>
 {% include "nav.html" %}
-<h1>Welcome, {{ user.username }}</h1>
+<h1>Plant overview</h1>
 {% if stats %}
 <div class="cards">
   <div class="card"><span>Yield %</span><b>{{ stats.yield_pct }}</b></div>
@@ -25,4 +26,6 @@
 {% else %}
 <p>Use the menu above to start your work.</p>
 {% endif %}
+
+
 

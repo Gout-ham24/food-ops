@@ -1,19 +1,21 @@
 {% set me = request.state.user %}
 <nav>
-  <a class="brand" href="/">FrostOps</a>
+  <a class="brand" href="/">FrostOps<small>Chennai plant operations</small></a>
+  <a href="/">Overview</a>
   {% if me.role == "Admin" %}
-    <a href="/users">Users</a><a href="/import">Import</a>
-    <a href="/master/lines">Lines</a><a href="/master/products">Products</a>
+    <a href="/users">Users</a><a href="/import">Data import</a>
+    <a href="/master/lines">Product lines</a><a href="/master/products">Products</a>
     <a href="/master/suppliers">Suppliers</a><a href="/master/machines">Machines</a>
   {% elif me.role == "Operator" %}
-    <a href="/receipts">Receipts</a><a href="/batches">Batches</a>
+    <a href="/receipts">Raw material</a><a href="/batches">Production batches</a>
   {% elif me.role == "QC" %}
     <a href="/quality">Quality tests</a>
   {% elif me.role == "Supervisor" %}
-    <a href="/approvals">Approvals</a><a href="/reports">Reports</a><a href="/audit">Audit</a>
+    <a href="/approvals">Approvals</a><a href="/reports">Reports</a><a href="/audit">Audit trail</a>
   {% endif %}
+  <a href="/settings">Settings</a>
+  <span id="clock"></span>
   <form method="post" action="/logout">
-    <span>{{ me.username }} ({{ me.role }})</span><button>Log out</button>
+    <span>{{ me.username }} &middot; {{ me.role }}</span><button>Sign out</button>
   </form>
 </nav>
-
