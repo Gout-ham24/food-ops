@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js"></script>
+<title>Edit batch</title>
+{% include "nav.html" %}
+<h1>Edit batch {{ b.batch_no }}</h1>
+{% if rejection %}<p style="color: red">Rejected: {{ rejection.reason }}</p>{% endif %}
+{% if error %}<p style="color: red">{{ error }}</p>{% endif %}
+<form method="post" action="/batches/{{ b.id }}/edit">
+  <select name="shift">
+    {% for s in ["Day", "Night"] %}<option {% if s == b.shift %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <label>Input kg <input name="input_kg" type="number" step="0.01" min="0" value="{{ b.input_kg }}" required></label>
+  <label>Output kg <input name="output_kg" type="number" step="0.01" min="0" value="{{ b.output_kg }}" required></label>
+  <label>Waste kg <input name="waste_kg" type="number" step="0.01" min="0" value="{{ b.waste_kg }}" required></label>
+  <button>Save as draft</button>
+</form>

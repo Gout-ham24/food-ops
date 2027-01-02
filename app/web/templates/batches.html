@@ -31,12 +31,13 @@
     <td>{{ b.batch_no }}</td><td>{{ b.production_date }}</td><td>{{ b.shift }}</td>
     <td>{{ names[b.product_id] }}</td><td>{{ b.input_kg }}</td><td>{{ b.output_kg }}</td>
     <td>{{ b.waste_kg }}</td><td><span class="badge {{ b.status|lower }}">{{ b.status }}</span></td>
-    <td>{% if b.status == "Draft" %}
+    <td>{% if b.status in ("Draft", "Rejected") %}<a href="/batches/{{ b.id }}/edit">Edit</a>{% endif %}{% if b.status == "Draft" %}
       <form method="post" action="/batches/{{ b.id }}/submit"><button>Submit</button></form>
     {% endif %}</td>
   </tr>
   {% endfor %}
 </table>
+
 
 
 

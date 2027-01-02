@@ -11,16 +11,30 @@
   <input name="username" placeholder="Username" required>
   <input name="password" type="password" placeholder="Password (8+)" required>
   <select name="role">
-    <option>Operator</option>
-    <option>QC</option>
-    <option>Supervisor</option>
-    <option>Admin</option>
+    <option>Operator</option><option>QC</option><option>Supervisor</option><option>Admin</option>
   </select>
   <button>Add user</button>
 </form>
-<ul>
-  {% for u in users %}<li>{{ u.username }} ({{ u.role }})</li>{% endfor %}
-</ul>
-
-
-
+<table>
+  <tr><th>Username</th><th>Role and status</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.username }}</td>
+    <td>
+      {% if u.id == request.state.user.id %}{{ u.role }} (you)
+      {% else %}
+      <form method="post" action="/users/{{ u.id }}">
+        <select name="role">
+          {% for r in ["Admin", "Operator", "QC", "Supervisor"] %}<option {% if r == u.role %}selected{% endif %}>{{ r }}</option>{% endfor %}
+        </select>
+        <select name="active">
+          <option value="yes">Active</option>
+          <option value="no" {% if not u.is_active %}selected{% endif %}>Inactive</option>
+        </select>
+        <button>Save</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
