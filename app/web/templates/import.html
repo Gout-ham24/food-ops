@@ -1,0 +1,23 @@
+<!doctype html>
+<title>Import</title>
+<a href="/">Home</a>
+<h1>Import historical data</h1>
+<p>Order: raw material, batches, machine, quality.</p>
+<form method="post" action="/import" enctype="multipart/form-data">
+  <select name="kind">
+    <option value="material">Raw material</option>
+    <option value="batches">Batches</option>
+    <option value="machine">Machine readings</option>
+    <option value="quality">Quality tests</option>
+  </select>
+  <input type="file" name="file" accept=".csv" required>
+  <button>Import</button>
+</form>
+{% if message %}<p><b>{{ message }}</b></p>{% endif %}
+<h2>Validation report (latest 200)</h2>
+<table border="1" cellpadding="6">
+  <tr><th>File</th><th>Row</th><th>Type</th><th>Reason</th></tr>
+  {% for i in issues %}
+  <tr><td>{{ i.file_name }}</td><td>{{ i.row_number }}</td><td>{{ i.severity }}</td><td>{{ i.reason }}</td></tr>
+  {% endfor %}
+</table>

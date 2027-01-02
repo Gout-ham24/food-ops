@@ -4,7 +4,7 @@
 <p>Role: {{ user.role }}</p>
 {% if user.role == "Admin" %}
 <ul>
-  <li><a href="/users">Users</a></li>
+  <li><a href="/users">Users</a></li><li><a href="/import">Import data</a></li>
   <li><a href="/master/lines">Product lines</a></li>
   <li><a href="/master/products">Products</a></li>
   <li><a href="/master/suppliers">Suppliers</a></li>
@@ -25,3 +25,4 @@
 </ul>
 {% endif %}
 <form method="post" action="/logout"><button>Log out</button></form>
+

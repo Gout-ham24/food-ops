@@ -1,0 +1,6 @@
+supplier_code,material,quantity_kg,received_on
+S1,Green Peas,500,2026-11-01
+S1,Potato,800,2026-11-01
+S1,Prawns,300,2026-11-02
+S9,Carrot,200,2026-11-02
+S1,Corn,-50,2026-11-03
