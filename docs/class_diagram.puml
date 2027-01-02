@@ -1,80 +1,53 @@
 @startuml
-package "Web layer" {
-  class Routes
+left to right direction
+class "Web routes" as Web
+package Services {
+  class AuthService
+  class LoginThrottle
+  class TransactionService
+  class QualityService
+  class CorrectionService
+  class ImportService
+  class ReportService
+  class "AuditListener\n(records every flush)" as Audit
 }
-
-package "Services (business rules)" {
-  class AuthService {
-    +login(username, password)
-  }
-  class BatchService {
-    +create(data, user)
-    +submit(batch_id, user)
-  }
-  class ApprovalService {
-    +approve(batch_id, user)
-    +reject(batch_id, user, reason)
-  }
-  class ImportService {
-    +import_file(path)
-  }
-  class ReportService {
-    +yield_pct(filters)
-    +wastage_pct(filters)
-    +rejection_rate(filters)
-  }
-  class AuditService {
-    +record(user, action, old, new)
-  }
-}
-
 package "Strategy pattern" {
-  interface ValidationStrategy {
-    +validate(row)
-  }
-  class BatchRowValidator
-  class MaterialRowValidator
-  class MachineRowValidator
-  class QualityRowValidator
+  interface ImportStrategy
+  class MaterialImport
+  class BatchImport
+  class MachineImport
+  class QualityImport
 }
-
 package "Repository pattern" {
-  abstract class BaseRepository {
-    +get(id)
-    +add(item)
-    +list()
-  }
+  class BaseRepository
   class UserRepository
   class BatchRepository
   class QualityRepository
-  class AuditRepository
+  class MasterRepository
+  class ImportRepository
+  class ReportRepository
 }
-
-ValidationStrategy <|.. BatchRowValidator
-ValidationStrategy <|.. MaterialRowValidator
-ValidationStrategy <|.. MachineRowValidator
-ValidationStrategy <|.. QualityRowValidator
-
+ImportStrategy <|.. MaterialImport
+ImportStrategy <|.. BatchImport
+ImportStrategy <|.. MachineImport
+ImportStrategy <|.. QualityImport
 BaseRepository <|-- UserRepository
 BaseRepository <|-- BatchRepository
 BaseRepository <|-- QualityRepository
-BaseRepository <|-- AuditRepository
-
-Routes --> AuthService
-Routes --> BatchService
-Routes --> ApprovalService
-Routes --> ImportService
-Routes --> ReportService
-
+BaseRepository <|-- MasterRepository
+Web --> AuthService
+Web --> TransactionService
+Web --> QualityService
+Web --> CorrectionService
+Web --> ImportService
+Web --> ReportService
+AuthService --> LoginThrottle
 AuthService --> UserRepository
-BatchService --> BatchRepository
-BatchService --> AuditService
-ApprovalService --> BatchRepository
-ApprovalService --> AuditService
-ImportService --> ValidationStrategy
-ImportService --> BatchRepository
-ImportService --> QualityRepository
-ReportService --> BatchRepository
-ReportService --> QualityRepository
-AuditService --> AuditRepository
+TransactionService --> BatchRepository
+QualityService --> QualityRepository
+CorrectionService --> BatchRepository
+ImportService --> ImportStrategy
+ImportService --> ImportRepository
+Web --> ReportRepository
+Audit ..> BaseRepository : watches saves
 @enduml
